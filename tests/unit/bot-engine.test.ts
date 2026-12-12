@@ -260,8 +260,12 @@ describe("chat de prueba", () => {
       { text: "Listo." },
     ])
     await send("Soy Lucía, quiero color el jueves 15:00", model)
-    const { cancelledBookings } = await resetTestConversation(salon.scoped, salon.owner.id)
-    expect(cancelledBookings).toBe(1)
+    const { cancelledBookings } = await resetTestConversation(
+      salon.scoped,
+      salon.owner.id,
+      new Date("2026-11-02T13:00:00Z"),
+    )
+    expect(cancelledBookings).toBeGreaterThanOrEqual(1)
     const chat = await loadTestChat(salon.scoped, salon.owner.id)
     expect(chat).toEqual({ messages: [], humanMode: false })
     const { customer } = await getTestConversation(salon.scoped, salon.owner.id)

@@ -36,14 +36,14 @@ export async function getTestConversation(scoped: ScopedDb, userId: string) {
  * Empieza de cero: borra los mensajes, devuelve la conversación al bot,
  * olvida el nombre del cliente ficticio y cancela sus turnos y esperas abiertos.
  */
-export async function resetTestConversation(scoped: ScopedDb, userId: string) {
+export async function resetTestConversation(scoped: ScopedDb, userId: string, now: Date = new Date()) {
   const { customer, conversation } = await getTestConversation(scoped, userId)
   const actor: Actor = { type: "user", id: userId, channel: "panel" }
 
   const open = await scoped.bookings.findMany({
     where: and(
       eq(schema.bookings.customerId, customer.id),
-      gte(schema.bookings.startsAt, new Date()),
+      gte(schema.bookings.startsAt, now),
       inArray(schema.bookings.status, [...openStatuses]),
     ),
   })
