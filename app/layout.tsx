@@ -22,7 +22,9 @@ export const metadata: Metadata = {
     template: `%s · ${brand.name}`,
   },
   description: "Tu asistente de WhatsApp que responde, cotiza y reserva turnos por vos.",
+  metadataBase: new URL(brand.siteUrl),
   applicationName: brand.name,
+  verification: brand.googleSiteVerification ? { google: brand.googleSiteVerification } : undefined,
   appleWebApp: { capable: true, title: brand.name, statusBarStyle: "default" },
 }
 
