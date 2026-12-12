@@ -9,6 +9,10 @@ export const brand = {
   legalName: process.env.NEXT_PUBLIC_LEGAL_NAME || "AppsGuru, LLC",
   /** Dónde está constituida la sociedad. */
   legalJurisdiction: "Delaware, Estados Unidos",
+  /** Dominio público de la landing (sitemap, canónicas y Open Graph). */
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://responbot.com",
+  /** Código de verificación de Google Search Console (meta tag), si se carga en Vercel. */
+  googleSiteVerification: process.env.GOOGLE_SITE_VERIFICATION || null,
   /** Número de la demo pública (solo dígitos); la landing ofrece probarla por WhatsApp. */
   demoWhatsApp: process.env.NEXT_PUBLIC_DEMO_WHATSAPP?.replace(/\D/g, "") || null,
 } as const
