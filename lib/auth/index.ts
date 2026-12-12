@@ -10,6 +10,7 @@ import { db } from "@/lib/db"
 import { accounts, sessions, users, verificationTokens } from "@/lib/db/schema"
 import { env } from "@/lib/env"
 import { sendEmail } from "@/lib/integrations/resend/client"
+import { avisarAlDueno } from "@/lib/notifications/internal-alert"
 
 /** Validez del enlace mágico (docs/SPEC.md, "Recuperación de acceso"). */
 const MAGIC_LINK_MINUTES = 15
@@ -59,6 +60,12 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       } catch (error) {
         console.error("[correos] no se pudo mandar la bienvenida", error)
       }
+      // Aviso al dueño de la plataforma de cada registro nuevo (SIGNUP_NOTIFY_EMAIL).
+      await avisarAlDueno({
+        title: "Se registró alguien nuevo",
+        lines: [`Nombre: ${user.name ?? "(sin nombre)"}`, `Email: ${user.email}`],
+        url: `${publicAppUrl()}/admin`,
+      })
     },
   },
   callbacks: {

@@ -10,6 +10,8 @@ import { GraphError } from "@/lib/integrations/whatsapp/graph"
 import { submitMissingTemplates } from "@/lib/integrations/whatsapp/templates"
 
 import { requestAppSyncs } from "./coexistence"
+import { avisarAlDueno } from "@/lib/notifications/internal-alert"
+
 import { ConnectionError, saveWhatsAppConnection } from "./connection"
 import { encryptToken, graphOptions, isWhatsAppConfigured, metaApp } from "./deps"
 
@@ -44,6 +46,11 @@ export async function handleSignup(request: Request): Promise<Response> {
   try {
     const result = await completeSignup(parsed.data, metaApp(), graphOptions())
     const account = await saveWhatsAppConnection(tenant.db, tenant.user.id, result, encryptToken)
+    const negocio = await tenant.db.business()
+    await avisarAlDueno({
+      title: "Se conectó un WhatsApp",
+      lines: [`Negocio: ${negocio?.name ?? "(sin nombre)"}`, `Número: ${result.displayPhone}`],
+    })
     // Las plantillas (y en coexistencia, los contactos y el historial) se piden sin hacer esperar al dueño.
     after(async () => {
       if (account.coexistence) {

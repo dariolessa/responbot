@@ -3,9 +3,11 @@ import "server-only"
 import { after } from "next/server"
 
 import { db } from "@/lib/db"
+import { forBusiness } from "@/lib/db/scoped"
 import { env } from "@/lib/env"
 import { stripeEvent, verifyStripeSignature } from "@/lib/integrations/stripe/webhook"
 import { flushBusiness } from "@/lib/notifications/deps"
+import { avisarAlDueno } from "@/lib/notifications/internal-alert"
 
 import { billingDeps } from "./deps"
 import { handleStripeEvent } from "./stripe"
@@ -41,6 +43,15 @@ export async function receiveStripeWebhook(request: Request): Promise<Response> 
   try {
     const result = await handleStripeEvent(db, event.data, deps)
     const businessId = result.businessId
+    // Alta o cancelación de suscripción: aviso al dueño de la plataforma.
+    if (businessId && (event.data.type === "customer.subscription.created" || event.data.type === "customer.subscription.deleted")) {
+      const negocio = await forBusiness(db, businessId).business()
+      const alta = event.data.type === "customer.subscription.created"
+      await avisarAlDueno({
+        title: alta ? "Nueva suscripción" : "Suscripción cancelada",
+        lines: [`Negocio: ${negocio?.name ?? "(sin nombre)"}`, `Evento de Stripe: ${event.data.type}`],
+      })
+    }
     // El aviso de pago fallido sale por correo enseguida.
     if (businessId) {
       after(() =>
