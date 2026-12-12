@@ -4,13 +4,13 @@ import Google from "next-auth/providers/google"
 import Resend from "next-auth/providers/resend"
 
 import { magicLinkEmail } from "@/emails/magic-link"
-import { signupNotifyEmail } from "@/emails/signup-notify"
 import { welcomeEmail } from "@/emails/welcome"
 import { publicAppUrl } from "@/lib/app-url"
 import { db } from "@/lib/db"
 import { accounts, sessions, users, verificationTokens } from "@/lib/db/schema"
 import { env } from "@/lib/env"
 import { sendEmail } from "@/lib/integrations/resend/client"
+import { avisarAlDueno } from "@/lib/notifications/internal-alert"
 
 /** Validez del enlace mágico (docs/SPEC.md, "Recuperación de acceso"). */
 const MAGIC_LINK_MINUTES = 15
@@ -61,18 +61,11 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         console.error("[correos] no se pudo mandar la bienvenida", error)
       }
       // Aviso al dueño de la plataforma de cada registro nuevo (SIGNUP_NOTIFY_EMAIL).
-      if (env.SIGNUP_NOTIFY_EMAIL) {
-        try {
-          const email = await signupNotifyEmail({
-            name: user.name ?? null,
-            userEmail: user.email,
-            url: `${publicAppUrl()}/admin`,
-          })
-          await sendEmail({ to: env.SIGNUP_NOTIFY_EMAIL, ...email })
-        } catch (error) {
-          console.error("[correos] no se pudo avisar el registro nuevo", error)
-        }
-      }
+      await avisarAlDueno({
+        title: "Se registró alguien nuevo",
+        lines: [`Nombre: ${user.name ?? "(sin nombre)"}`, `Email: ${user.email}`],
+        url: `${publicAppUrl()}/admin`,
+      })
     },
   },
   callbacks: {
