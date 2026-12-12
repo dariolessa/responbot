@@ -15,13 +15,14 @@ export const mensajesAutomaticos: ArticleContent = {
     {
       h2: "Qué herramientas automáticas trae WhatsApp Business",
       paragraphs: [
-        "Desde la sección Herramientas para la empresa de la app, WhatsApp Business ofrece tres herramientas. El mensaje de bienvenida se envía cuando un cliente te escribe por primera vez, o cuando vuelve a escribir después de un tiempo sin hablar. El mensaje de ausencia avisa que no estás disponible, y podés programarlo para fuera de tu horario de atención. Las respuestas rápidas son textos guardados que mandás con un atajo.",
+        "Desde la pestaña Herramientas de la app, WhatsApp Business ofrece tres herramientas. El mensaje de bienvenida se envía cuando un cliente te escribe por primera vez, o cuando vuelve a escribir después de un tiempo sin hablar. El mensaje de ausencia avisa que no estás disponible, y podés programarlo para fuera de tu horario de atención. Las respuestas rápidas son textos guardados que mandás con un atajo.",
+        "Nota: si el negocio activa Meta Business Agent (la IA de Meta), WhatsApp desactiva los mensajes de bienvenida y de ausencia.",
       ],
     },
     {
       h2: "Paso 1: configurar el mensaje de bienvenida",
       steps: [
-        "Abrí WhatsApp Business y entrá en Herramientas para la empresa.",
+        "Abrí WhatsApp Business y andá a la pestaña Herramientas.",
         "Tocá Mensaje de bienvenida y activá la opción de envío.",
         "Escribí el texto y elegí a quiénes se envía.",
       ],
@@ -36,7 +37,7 @@ export const mensajesAutomaticos: ArticleContent = {
         "Es el que más se usa para explicar los horarios. Podés elegir que se envíe fuera del horario comercial o en el intervalo que quieras. Conviene que diga cuándo vas a responder, así el cliente no espera en vano.",
       ],
       steps: [
-        "Entrá en Herramientas para la empresa y tocá Mensaje de ausencia.",
+        "Andá a la pestaña Herramientas y tocá Mensaje de ausencia.",
         "Activalo y elegí cuándo se envía.",
         "Escribí el texto y guardá los cambios.",
       ],
@@ -48,9 +49,9 @@ export const mensajesAutomaticos: ArticleContent = {
     {
       h2: "Paso 3: guardar respuestas rápidas",
       steps: [
-        "Entrá en Herramientas para la empresa y después en Respuestas rápidas.",
-        "Tocá el signo + y creá un atajo corto, por ejemplo /precios.",
-        "Escribí el texto. Cuando lo necesites, escribí la barra y el atajo en el chat.",
+        "Andá a la pestaña Herramientas y después a Respuestas rápidas.",
+        "Tocá el signo + y completá dos campos: Mensaje, con el texto que se envía, y Acceso directo, con el atajo, por ejemplo /precios.",
+        "Cuando lo necesites, escribí la barra y el atajo en el chat.",
       ],
     },
     {
