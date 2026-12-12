@@ -21,6 +21,14 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  async redirects() {
+    // Landings viejas por rubro (PR #22): se mudan a las de intención, con 301 para que Google transfiera la señal.
+    return [
+      { source: "/barberias", destination: "/software-para-barberias", statusCode: 301 },
+      { source: "/peluquerias", destination: "/software-para-peluquerias", statusCode: 301 },
+      { source: "/estetica", destination: "/software-para-salon-de-belleza-y-unas", statusCode: 301 },
+    ]
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
