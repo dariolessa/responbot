@@ -60,6 +60,9 @@ const serverSchema = z.object({
   // Pilotos y demo (Fase 7): emails (separados por coma) que entran a /admin.
   PLATFORM_ADMIN_EMAILS: optional,
 
+  // Aviso por correo de cada cuenta nueva (un email; ver lib/auth/index.ts).
+  SIGNUP_NOTIFY_EMAIL: z.email().optional(),
+
   // Seguridad
   ENCRYPTION_KEY: z
     .string()

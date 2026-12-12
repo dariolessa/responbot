@@ -4,6 +4,7 @@ import Google from "next-auth/providers/google"
 import Resend from "next-auth/providers/resend"
 
 import { magicLinkEmail } from "@/emails/magic-link"
+import { signupNotifyEmail } from "@/emails/signup-notify"
 import { welcomeEmail } from "@/emails/welcome"
 import { publicAppUrl } from "@/lib/app-url"
 import { db } from "@/lib/db"
@@ -58,6 +59,19 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         await sendEmail({ to: user.email, ...email })
       } catch (error) {
         console.error("[correos] no se pudo mandar la bienvenida", error)
+      }
+      // Aviso al dueño de la plataforma de cada registro nuevo (SIGNUP_NOTIFY_EMAIL).
+      if (env.SIGNUP_NOTIFY_EMAIL) {
+        try {
+          const email = await signupNotifyEmail({
+            name: user.name ?? null,
+            userEmail: user.email,
+            url: `${publicAppUrl()}/admin`,
+          })
+          await sendEmail({ to: env.SIGNUP_NOTIFY_EMAIL, ...email })
+        } catch (error) {
+          console.error("[correos] no se pudo avisar el registro nuevo", error)
+        }
       }
     },
   },
