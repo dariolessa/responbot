@@ -27,7 +27,16 @@ const conversation: Bubble[] = [
   },
 ]
 
-export function ChatMock({ className }: { className?: string }) {
+/** Por defecto, la conversación de la home. Las landings pasan la suya (rubro y nombre propios). */
+export function ChatMock({
+  className,
+  bubbles = conversation,
+  businessName = "Peluquería Sol",
+}: {
+  className?: string
+  bubbles?: { from: "client" | "bot"; text: string; time: string; buttons?: string[] }[]
+  businessName?: string
+}) {
   return (
     <div
       className={cn("mx-auto w-full max-w-sm overflow-hidden rounded-[22px] border bg-card", className)}
@@ -39,12 +48,12 @@ export function ChatMock({ className }: { className?: string }) {
           <LogoMark className="size-6" />
         </span>
         <span className="min-w-0">
-          <span className="block truncate text-sm font-medium">Peluquería Sol</span>
+          <span className="block truncate text-sm font-medium">{businessName}</span>
           <span className="block text-xs text-white/75">en línea</span>
         </span>
       </div>
       <div className="grid gap-2 bg-[#efeae2] px-3 py-4 dark:bg-zinc-900" aria-hidden="true">
-        {conversation.map((bubble, index) => (
+        {bubbles.map((bubble, index) => (
           <div key={index} className={cn("grid max-w-[85%] gap-1", bubble.from === "client" ? "justify-self-end" : "justify-self-start")}>
             <div
               className={cn(

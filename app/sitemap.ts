@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next"
 
 import { brand } from "@/lib/brand"
-import { verticals } from "@/lib/marketing/verticals"
+import { landingPaths } from "@/lib/marketing/landings"
 
 /** Páginas públicas para Google. Las del panel y la API no entran. */
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -10,6 +10,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${brand.siteUrl}${path}`,
     lastModified: now,
   }))
-  const pages = verticals.map((v) => ({ url: `${brand.siteUrl}/${v.slug}`, lastModified: now }))
-  return [...fixed, ...pages]
+  const landings = landingPaths.map((path) => ({ url: `${brand.siteUrl}${path}`, lastModified: now }))
+  return [...fixed, ...landings]
 }
