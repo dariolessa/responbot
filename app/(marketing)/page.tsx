@@ -121,6 +121,21 @@ export default function HomePage() {
           </div>
         </section>
 
+        {/* Video UGC: debajo del pliegue, sin precarga, para no afectar el LCP */}
+        <section className="mx-auto w-full max-w-4xl px-4 py-16 sm:px-6 md:py-20">
+          <video
+            className="w-full rounded-[10px] border bg-muted"
+            src="/videos/responbot-ugc.mp4"
+            poster="/videos/responbot-ugc-poster.jpg"
+            width={1280}
+            height={720}
+            controls
+            playsInline
+            preload="none"
+            aria-label="Video de presentación de Responbot"
+          />
+        </section>
+
         {/* Agenda */}
         <section className="mx-auto grid w-full max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 md:py-24 lg:grid-cols-[1fr_1.2fr]">
           <div>
