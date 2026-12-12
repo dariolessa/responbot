@@ -23,6 +23,7 @@ import { SiteFooter, SiteHeader } from "@/components/marketing/site-chrome"
 import { Button } from "@/components/ui/button"
 import { TRIAL_DAYS } from "@/lib/billing/plans"
 import { brand, demoWhatsAppUrl } from "@/lib/brand"
+import { landingLinks } from "@/lib/marketing/landings"
 
 export const metadata: Metadata = {
   title: { absolute: `${brand.name} · Tu WhatsApp reserva turnos por vos` },
@@ -193,6 +194,21 @@ export default function HomePage() {
               <ArrowRight />
             </Link>
           </Button>
+        </section>
+        {/* Para tu rubro: enlaza las landings de intención */}
+        <section className="border-t bg-muted/30">
+          <nav className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6" aria-label="Para tu rubro">
+            <h2 className="text-lg font-semibold">Para tu rubro</h2>
+            <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {landingLinks.map((link) => (
+                <li key={link.href}>
+                  <Link className="text-sm text-primary underline-offset-4 hover:underline" href={link.href}>
+                    {link.text}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </section>
       </main>
       <SiteFooter />
